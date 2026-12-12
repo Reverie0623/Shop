@@ -97,17 +97,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
 .product-card { min-width: 0; animation: rise-in .38s ease both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.product-media { position: relative; height: 455px; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: #141925; box-shadow: 0 22px 55px rgba(0,0,0,.2); }
-.product-background { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.58) saturate(.82); transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
-.product-media-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(7,10,17,.14) 0%, rgba(7,10,17,.02) 28%, rgba(7,10,17,.45) 55%, rgba(7,10,17,.9) 100%), radial-gradient(ellipse at 50% 20%, transparent 15%, rgba(6,9,16,.22) 100%); pointer-events: none; }
+.product-media { position: relative; height: 330px; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: #141925; box-shadow: 0 22px 55px rgba(0,0,0,.2); }
+.product-background { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.68) saturate(.88); transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.product-media-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(7,10,17,.04), rgba(7,10,17,.16)), radial-gradient(ellipse at 50% 20%, transparent 20%, rgba(6,9,16,.18) 100%); pointer-events: none; }
 .photo-button { position: absolute; z-index: 2; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-.product-card:hover .product-background { transform: scale(1.045); filter: brightness(.66) saturate(.95); }
-.quick-add { position: absolute; z-index: 4; top: 14px; right: 14px; display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; background: rgba(15,19,29,.46); color: white; box-shadow: 0 6px 20px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.1); cursor: pointer; font-size: 22px; font-weight: 300; backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); transition: transform .18s ease, background .18s ease; }
-.quick-add:hover:not(:disabled) { transform: scale(1.08); background: rgba(255,255,255,.2); }
-.quick-add:disabled { cursor: not-allowed; opacity: .55; }
-.product-badge { position: absolute; z-index: 4; top: 15px; left: 15px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(15,19,29,.45); color: #f4f6fb; font-size: 8px; font-weight: 600; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-.product-card-copy { position: absolute; z-index: 3; right: 11px; bottom: 11px; left: 11px; padding: 0; }
-.product-info-glass { padding: 17px; border: 1px solid rgba(255,255,255,.21); border-radius: 21px; background: rgba(12,16,25,.56); color: #f4f6fb; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 36px rgba(0,0,0,.22); backdrop-filter: blur(24px) saturate(155%); -webkit-backdrop-filter: blur(24px) saturate(155%); }
+.product-card:hover .product-background { transform: scale(1.035); filter: brightness(.75) saturate(1); }
+.product-card-copy { margin-top: 11px; }
+.product-info-glass { padding: 17px; border: 1px solid rgba(255,255,255,.16); border-radius: 21px; background: rgba(18,23,34,.72); color: #f4f6fb; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 12px 36px rgba(0,0,0,.18); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); }
 .product-overline { display: flex; justify-content: space-between; gap: 10px; color: #d0d6df; font-size: 9px; }
 .product-overline span:first-child { color: #c2d8f6; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
 .product-overline span:last-child { white-space: nowrap; }
@@ -222,7 +218,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 1400px) {
   .hero { min-height: 560px; }
   .hero-visual, .hero-visual > img { min-height: 560px; }
-  .product-media { height: 495px; }
+  .product-media { height: 370px; }
 }
 @media (max-width: 900px) {
   .global-header { gap: 16px; padding-right: 26px; padding-left: 26px; }
@@ -234,7 +230,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-visual, .hero-visual > img { min-height: 450px; }
   .hero h1 { font-size: 55px; }
   .product-grid { gap: 24px 15px; }
-  .product-media { height: 420px; }
+  .product-media { height: 310px; }
 }
 @media (max-width: 680px) {
   .announcement { min-height: 32px; font-size: 9px; }
@@ -270,8 +266,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .sort-control { align-self: flex-end; margin-top: -1px; }
   .catalog-meta { font-size: 8px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 25px 11px; }
-  .product-media { height: clamp(410px, 112vw, 480px); border-radius: 19px; }
-  .product-card-copy { right: 8px; bottom: 8px; left: 8px; }
+  .product-media { height: clamp(220px, 63vw, 270px); border-radius: 19px; }
+  .product-card-copy { margin-top: 8px; }
   .product-info-glass { padding: 12px; border-radius: 16px; }
   .product-overline { font-size: 7px; }
   .product-title-row { flex-direction: column; gap: 3px; margin-top: 6px; }
@@ -284,8 +280,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .product-buy-row .quantity-control input { width: 21px; }
   .add-button { min-height: 33px; padding: 0 9px; font-size: 9px; }
   .photo-credit { margin-top: 7px; font-size: 7px; }
-  .product-badge { top: 9px; left: 9px; padding: 5px 7px; font-size: 7px; }
-  .quick-add { top: 8px; right: 8px; width: 33px; height: 33px; font-size: 19px; }
   .closing-note { min-height: 325px; }
   .footer-top { flex-wrap: wrap; }
   .footer-top > p { order: 3; width: 100%; }

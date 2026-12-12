@@ -53,32 +53,31 @@ function renderProducts() {
   const visible = filteredProducts();
   productGrid.innerHTML = visible.map((product) => {
     const stockText = product.stock === 0 ? "Sold out" : `${product.stock} in stock`;
+    const availabilityText = product.stock <= 5 && product.stock > 0 ? `${stockText} · Few left` : stockText;
     const disabled = product.stock === 0 ? "disabled" : "";
     return `<article class="product-card" data-product-id="${escapeHtml(product.id)}">
       <div class="product-media">
         ${photo(product, "product-background")}
         <div class="product-media-shade" aria-hidden="true"></div>
         <button class="photo-button" type="button" data-action="details" aria-label="View ${escapeHtml(product.name)} details"></button>
-        ${product.stock <= 5 && product.stock > 0 ? '<span class="product-badge">Few left</span>' : ""}
-        <button class="quick-add" type="button" data-action="quick-add" aria-label="Add ${escapeHtml(product.name)} to bag" ${disabled}>+</button>
-        <div class="product-card-copy">
-          <div class="product-info-glass">
-            <div class="product-overline"><span>${escapeHtml(product.category)}</span><span>${stockText}</span></div>
-            <div class="product-title-row">
-              <button class="product-name" type="button" data-action="details">${escapeHtml(product.name)}</button>
-              <span class="product-price">${money(product.price)}</span>
-            </div>
-            <p class="product-description">${escapeHtml(product.description)}</p>
-            <div class="product-buy-row">
-              <div class="quantity-control" aria-label="Choose quantity">
-                <button type="button" data-action="decrease-choice" aria-label="Decrease quantity">−</button>
-                <input type="number" min="1" max="${product.stock}" value="1" inputmode="numeric" aria-label="Quantity of ${escapeHtml(product.name)}" ${disabled} />
-                <button type="button" data-action="increase-choice" aria-label="Increase quantity" ${disabled}>+</button>
-              </div>
-              <button type="button" class="add-button" data-action="add" ${disabled}>Add to bag <span aria-hidden="true">↗</span></button>
-            </div>
-            <a class="photo-credit" href="${escapeHtml(product.photoUrl)}" target="_blank" rel="noreferrer">Photo by ${escapeHtml(product.photographer)} ↗</a>
+      </div>
+      <div class="product-card-copy">
+        <div class="product-info-glass">
+          <div class="product-overline"><span>${escapeHtml(product.category)}</span><span>${availabilityText}</span></div>
+          <div class="product-title-row">
+            <button class="product-name" type="button" data-action="details">${escapeHtml(product.name)}</button>
+            <span class="product-price">${money(product.price)}</span>
           </div>
+          <p class="product-description">${escapeHtml(product.description)}</p>
+          <div class="product-buy-row">
+            <div class="quantity-control" aria-label="Choose quantity">
+              <button type="button" data-action="decrease-choice" aria-label="Decrease quantity">−</button>
+              <input type="number" min="1" max="${product.stock}" value="1" inputmode="numeric" aria-label="Quantity of ${escapeHtml(product.name)}" ${disabled} />
+              <button type="button" data-action="increase-choice" aria-label="Increase quantity" ${disabled}>+</button>
+            </div>
+            <button type="button" class="add-button" data-action="add" ${disabled}>Add to bag <span aria-hidden="true">↗</span></button>
+          </div>
+          <a class="photo-credit" href="${escapeHtml(product.photoUrl)}" target="_blank" rel="noreferrer">Photo by ${escapeHtml(product.photographer)} ↗</a>
         </div>
       </div>
     </article>`;
@@ -228,7 +227,6 @@ productGrid.addEventListener("click", (event) => {
   if (button.dataset.action === "details") openDetails(product);
   if (button.dataset.action === "decrease-choice") input.value = Math.max(1, Number(input.value || 1) - 1);
   if (button.dataset.action === "increase-choice") input.value = Math.min(product.stock, Number(input.value || 1) + 1);
-  if (button.dataset.action === "quick-add") addToCart(product);
   if (button.dataset.action === "add") {
     const quantity = Math.max(1, Math.min(product.stock, Math.floor(Number(input.value) || 1)));
     addToCart(product, quantity);
