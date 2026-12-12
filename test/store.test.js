@@ -20,8 +20,28 @@ test("COBOL catalog and checkout calculations", { skip: !hasCompiler }, async (s
     await suite.test("catalog is supplied by the COBOL program", () => {
       const result = run("L\n");
       assert.equal(result.status, 0, result.stderr);
-      assert.equal(result.stdout.trim().split(/\r?\n/).length, 6);
+      assert.equal(result.stdout.trim().split(/\r?\n/).length, 19);
       assert.match(result.stdout, /^P\|FIELD-01\|Studio Wireless Headphones\|24900\|8\|/m);
+      assert.match(result.stdout, /^P\|FIELD-19\|Travel Tripod\|9900\|7\|Photo\|/m);
+    });
+
+    await suite.test("all catalog products use their COBOL-listed prices at checkout", () => {
+      const catalog = run("L\n");
+      assert.equal(catalog.status, 0, catalog.stderr);
+      const products = catalog.stdout.trim().split(/\r?\n/).map((line) => {
+        const [, sku, , price] = line.split("|");
+        return { sku, price: Number(price) };
+      });
+      const orderInput = `O\n${String(products.length).padStart(2, "0")}\n${products.map(({ sku }) => `${sku} 001`).join("\n")}\n`;
+      const order = run(orderInput);
+      assert.equal(order.status, 0, order.stderr);
+      const lines = order.stdout.trim().split(/\r?\n/).filter((line) => line.startsWith("LINE|"));
+      assert.equal(lines.length, products.length);
+      lines.forEach((line, index) => {
+        const [, sku, , unitPrice] = line.split("|");
+        assert.equal(sku, products[index].sku);
+        assert.equal(Number(unitPrice), products[index].price);
+      });
     });
 
     await suite.test("calculates line subtotals, rounded tax, and total in cents", () => {

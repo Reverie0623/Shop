@@ -51,7 +51,20 @@ LIST-PRODUCTS.
     DISPLAY "P|FIELD-03|Magnetic Charging Stand|6900|24|Power|A tidy landing spot for your phone.|/assets/charger.jpg|Studio Proper|https://unsplash.com/photos/black-and-gray-computer-mouse-beside-black-computer-keyboard-EfwdRR4OYAM|68"
     DISPLAY "P|FIELD-04|Pocket Bluetooth Speaker|9900|15|Audio|Lovely sound, small-space friendly.|/assets/speaker.jpg|Emiliano Cicero|https://unsplash.com/photos/black-and-silver-speaker-on-white-table-lq87UxGSiEQ|52"
     DISPLAY "P|FIELD-05|RX100 Compact Camera|64900|6|Photo|A pocket-sized camera for the long way home.|/assets/camera.jpg|C D-X|https://unsplash.com/photos/black-sony-point-and-shoot-camera-on-yellow-surface-5qT09yIbROk|50"
-    DISPLAY "P|FIELD-06|6-in-1 USB-C Hub|4900|11|Desk|One neat home for all your connections.|/assets/dock.jpg|Lasse Jensen|https://unsplash.com/photos/black-and-gray-portable-speaker-on-white-book-4nVJUZEJb3s|50".
+    DISPLAY "P|FIELD-06|6-in-1 USB-C Hub|4900|11|Desk|One neat home for all your connections.|/assets/dock.jpg|Lasse Jensen|https://unsplash.com/photos/black-and-gray-portable-speaker-on-white-book-4nVJUZEJb3s|50"
+    DISPLAY "P|FIELD-07|QuietPods Wireless Earbuds|13900|18|Audio|A quieter way to keep the music close.|/assets/earbuds.jpg|Daniel Romero|https://unsplash.com/photos/shallow-focus-photo-of-apple-airpods-AgLMrojqjAM|52"
+    DISPLAY "P|FIELD-08|Studio Wireless Headphones|28900|7|Audio|Rich, balanced sound for a slower afternoon.|/assets/over-ear-headphones.jpg|Daniel Romero|https://unsplash.com/photos/black-and-white-headphones-on-white-table-6V5vTuoeCZg|50"
+    DISPLAY "P|FIELD-09|Boom Portable Speaker|12900|13|Audio|Room-filling sound in a compact form.|/assets/portable-speaker.jpg|Nejc Soklic|https://unsplash.com/photos/black-jbl-portable-speaker-on-brown-wooden-table-g5Y5kjOwGwQ|50"
+    DISPLAY "P|FIELD-10|Halo Adjustable Desk Lamp|8900|10|Desk|Warm, focused light for your favorite corner.|/assets/desk-lamp.jpg|Andrej Lisakov|https://unsplash.com/photos/gray-balanced-arm-lamp-on-brown-wooden-table-3A4XZUopCJA|48"
+    DISPLAY "P|FIELD-11|Precision Wireless Mouse|7900|18|Desk|A smooth, quiet companion for long workdays.|/assets/wireless-mouse.jpg|Oscar Ivan Esquivel Arteaga|https://unsplash.com/photos/closeup-photo-of-gray-and-black-cordless-mouse-ZtxED1cpB1E|54"
+    DISPLAY "P|FIELD-12|Pocket SSD 1TB|15900|9|Desk|Fast, pocket-sized space for the things you make.|/assets/portable-ssd.jpg|Ian Powell|https://unsplash.com/photos/black-samsung-harddrive-on-blue-table-lBafubVUkDo|50"
+    DISPLAY "P|FIELD-13|Ember Mechanical Keyboard|14900|8|Desk|A satisfying, tactile home for every keystroke.|/assets/mechanical-keyboard.jpg|Stefen Tan|https://unsplash.com/photos/black-and-orange-computer-keyboard-KYw1eUx1J7Y|50"
+    DISPLAY "P|FIELD-14|Trio USB-C GaN Charger|5900|20|Power|One small charger for the whole everyday kit.|/assets/gan-charger.jpg|Homemade Media|https://unsplash.com/photos/white-apple-charging-adapter-on-white-table-6l5z2EPrnFc|50"
+    DISPLAY "P|FIELD-15|MagSafe Power Bank|7900|16|Power|A little extra charge for days away from home.|/assets/power-bank.jpg|I'M ZION|https://unsplash.com/photos/black-smartphone-and-green-powerbank-close-up-photography-APdfyW0Aq-E|50"
+    DISPLAY "P|FIELD-16|Braided USB-C Cable|2400|34|Power|A durable everyday cable with a little color.|/assets/usb-c-cable.jpg|Lucian Alexe|https://unsplash.com/photos/orange-usb-cables-yh0UtueiZ-I|50"
+    DISPLAY "P|FIELD-17|Pocket Digital Camera|39900|6|Photo|A small camera for the moments worth keeping.|/assets/pocket-camera.jpg|Alexander Andrews|https://unsplash.com/photos/silver-and-black-kodak-dslr-camera-VLGWE_SumrA|50"
+    DISPLAY "P|FIELD-18|35mm Prime Lens|34900|4|Photo|A bright, characterful lens for everyday stories.|/assets/camera-lens.jpg|Indra Projects|https://unsplash.com/photos/close-up-of-a-camera-lens-with-reflections-PF3X9LjkcSo|50"
+    DISPLAY "P|FIELD-19|Travel Tripod|9900|7|Photo|A steady little helper for sharper memories.|/assets/travel-tripod.jpg|Sirisvisual|https://unsplash.com/photos/camera-on-tripod-with-zoom-lens-IcwAKUhNGXs|50".
 
 PROCESS-ORDER.
     ACCEPT WS-INPUT
@@ -149,4 +162,43 @@ LOOK-UP-PRODUCT.
         WHEN "FIELD-06"
             MOVE 4900 TO WS-PRICE
             MOVE 11 TO WS-STOCK
+        WHEN "FIELD-07"
+            MOVE 13900 TO WS-PRICE
+            MOVE 18 TO WS-STOCK
+        WHEN "FIELD-08"
+            MOVE 28900 TO WS-PRICE
+            MOVE 7 TO WS-STOCK
+        WHEN "FIELD-09"
+            MOVE 12900 TO WS-PRICE
+            MOVE 13 TO WS-STOCK
+        WHEN "FIELD-10"
+            MOVE 8900 TO WS-PRICE
+            MOVE 10 TO WS-STOCK
+        WHEN "FIELD-11"
+            MOVE 7900 TO WS-PRICE
+            MOVE 18 TO WS-STOCK
+        WHEN "FIELD-12"
+            MOVE 15900 TO WS-PRICE
+            MOVE 9 TO WS-STOCK
+        WHEN "FIELD-13"
+            MOVE 14900 TO WS-PRICE
+            MOVE 8 TO WS-STOCK
+        WHEN "FIELD-14"
+            MOVE 5900 TO WS-PRICE
+            MOVE 20 TO WS-STOCK
+        WHEN "FIELD-15"
+            MOVE 7900 TO WS-PRICE
+            MOVE 16 TO WS-STOCK
+        WHEN "FIELD-16"
+            MOVE 2400 TO WS-PRICE
+            MOVE 34 TO WS-STOCK
+        WHEN "FIELD-17"
+            MOVE 39900 TO WS-PRICE
+            MOVE 6 TO WS-STOCK
+        WHEN "FIELD-18"
+            MOVE 34900 TO WS-PRICE
+            MOVE 4 TO WS-STOCK
+        WHEN "FIELD-19"
+            MOVE 9900 TO WS-PRICE
+            MOVE 7 TO WS-STOCK
     END-EVALUATE.

@@ -104,6 +104,19 @@ function createRequestHandler(products, orderRunner = runCobol) {
     "/assets/speaker.jpg": ["assets/speaker.jpg", "image/jpeg"],
     "/assets/camera.jpg": ["assets/camera.jpg", "image/jpeg"],
     "/assets/dock.jpg": ["assets/dock.jpg", "image/jpeg"],
+    "/assets/earbuds.jpg": ["assets/earbuds.jpg", "image/jpeg"],
+    "/assets/over-ear-headphones.jpg": ["assets/over-ear-headphones.jpg", "image/jpeg"],
+    "/assets/portable-speaker.jpg": ["assets/portable-speaker.jpg", "image/jpeg"],
+    "/assets/desk-lamp.jpg": ["assets/desk-lamp.jpg", "image/jpeg"],
+    "/assets/wireless-mouse.jpg": ["assets/wireless-mouse.jpg", "image/jpeg"],
+    "/assets/portable-ssd.jpg": ["assets/portable-ssd.jpg", "image/jpeg"],
+    "/assets/mechanical-keyboard.jpg": ["assets/mechanical-keyboard.jpg", "image/jpeg"],
+    "/assets/gan-charger.jpg": ["assets/gan-charger.jpg", "image/jpeg"],
+    "/assets/power-bank.jpg": ["assets/power-bank.jpg", "image/jpeg"],
+    "/assets/usb-c-cable.jpg": ["assets/usb-c-cable.jpg", "image/jpeg"],
+    "/assets/pocket-camera.jpg": ["assets/pocket-camera.jpg", "image/jpeg"],
+    "/assets/camera-lens.jpg": ["assets/camera-lens.jpg", "image/jpeg"],
+    "/assets/travel-tripod.jpg": ["assets/travel-tripod.jpg", "image/jpeg"],
   };
   const productsById = new Map(products.map((product) => [product.id, product]));
 

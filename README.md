@@ -1,6 +1,6 @@
 # Northstar
 
-A product-first gadget shop with an Apple-inspired, quiet interface: sticky glass navigation, large product photography, quick views, live category/search filters, a slide-in bag, and a compact checkout flow. The photos are free Unsplash images saved in `assets/` so the storefront doesn't depend on a third-party image host. Prices and inventory come from COBOL; COBOL validates each order and calculates line subtotals, 8.25% tax, and totals in cents.
+A dark, glass-inspired gadget shop with 19 products across audio, desk, power, and photography: frosted navigation, full-bleed product photography, quick views, live category/search filters, a slide-in bag, and a compact checkout flow. The photos are free Unsplash images saved in `assets/` so the storefront doesn't depend on a third-party image host. Prices and inventory come from COBOL; COBOL validates each order and calculates line subtotals, 8.25% tax, and totals in cents.
 
 The UI is an original design, not an Apple product or Apple-branded shop. This is a demo storefront: it doesn't take payments or save orders.
 
@@ -33,5 +33,5 @@ node server.js
 ## References and photo credits
 
 - The visual direction references the product-first layout and generous product imagery on the [Apple Store](https://www.apple.com/), without copying its branding or artwork.
-- [Unsplash License](https://unsplash.com/license). Each product image links to its Unsplash photo page in the store; photographer credits appear below each card.
+- [Unsplash License](https://unsplash.com/license). Each product image links to its Unsplash photo page in the store; photographer credits appear on each card.
 - GitHub's [Codespaces port-forwarding guide](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace) describes how forwarded ports can be shared publicly.
