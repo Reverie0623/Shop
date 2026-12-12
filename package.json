@@ -1,0 +1,13 @@
+{
+  "name": "northstar-cobol-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small considered tech shop with a COBOL order-processing backend.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

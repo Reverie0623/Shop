@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Northstar",
+      "type": "shell",
+      "command": "node",
+      "args": ["server.js"],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "northstar",
+        "pattern": {
+          "regexp": "^(.*\\.cob):([0-9]+):([0-9]+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*$",
+          "endsPattern": "Northstar is ready at http://localhost:3000"
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+
+const source = path.join(__dirname, "..", "src", "store.cob");
+const compiler = spawnSync("cobc", ["--version"], { encoding: "utf8" });
+const hasCompiler = !compiler.error && compiler.status === 0;
+
+test("COBOL catalog and checkout calculations", { skip: !hasCompiler }, async (suite) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "northstar-cobol-"));
+  const executable = path.join(directory, "store");
+  try {
+    const compile = spawnSync("cobc", ["-x", "-free", "-o", executable, source], { encoding: "utf8" });
+    assert.equal(compile.status, 0, compile.stderr || "COBOL compilation failed");
+    const run = (input) => spawnSync(executable, [], { input, encoding: "utf8" });
+
+    await suite.test("catalog is supplied by the COBOL program", () => {
+      const result = run("L\n");
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stdout.trim().split(/\r?\n/).length, 6);
+      assert.match(result.stdout, /^P\|FIELD-01\|Studio Wireless Headphones\|24900\|8\|/m);
+    });
+
+    await suite.test("calculates line subtotals, rounded tax, and total in cents", () => {
+      const result = run("O\n02\nFIELD-02 002\nFIELD-03 001\n");
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /^LINE\|FIELD-02\|002\|0011900\|000023800$/m);
+      assert.match(result.stdout, /^LINE\|FIELD-03\|001\|0006900\|000006900$/m);
+      assert.match(result.stdout, /^TOTAL\|000030700\|000002533\|000033233$/m);
+    });
+
+    await suite.test("rejects quantities beyond available inventory", () => {
+      const result = run("O\n01\nFIELD-05 007\n");
+      assert.notEqual(result.status, 0);
+      assert.match(result.stdout, /^ERROR\|That quantity is more than we have in stock\.$/m);
+    });
+
+    await suite.test("rejects duplicate products and unknown product IDs", () => {
+      const duplicate = run("O\n02\nFIELD-02 001\nFIELD-02 001\n");
+      assert.notEqual(duplicate.status, 0);
+      assert.match(duplicate.stdout, /^ERROR\|Add each product to your order only once\.$/m);
+
+      const unknown = run("O\n01\nUNKNOWN 001\n");
+      assert.notEqual(unknown.status, 0);
+      assert.match(unknown.stdout, /^ERROR\|That product is not in our shop\.$/m);
+    });
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});

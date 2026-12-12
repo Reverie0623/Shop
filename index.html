@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="description" content="A small edit of useful, well-made technology for your everyday." />
+    <title>Northstar — Good things, considered</title>
+    <link rel="preload" as="image" href="/assets/hero-headphones.jpg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#shop">Skip to products</a>
+    <div class="announcement">
+      <span>Thoughtful things, delivered free on orders over $150.</span>
+      <a href="#shop">Meet the collection <span aria-hidden="true">↗</span></a>
+    </div>
+    <header class="global-header">
+      <a class="brand" href="#" aria-label="Northstar home"><span class="brand-mark">n.</span><span>northstar</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-current" href="#shop">Store</a>
+        <a href="#why-northstar">Our point of view</a>
+        <a href="#photo-credits">Photo credits</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search-control">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7"></circle><path d="m13 13 4 4"></path></svg>
+          <input id="search-input" type="search" placeholder="Search the edit" aria-label="Search products" />
+        </label>
+        <button class="bag-trigger" id="open-cart" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6.5h11l1 10h-13z"></path><path d="M7.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg>
+          <span>Bag</span><span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The Northstar edit · No. 01</p>
+          <h1 id="hero-title">A little more<br /><span>you, unplugged.</span></h1>
+          <p class="hero-description">Great sound. A calmer desk. Little things that make the everyday feel like yours.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↘</span></a>
+            <span class="hero-note">Six good things. Picked with care.</span>
+          </div>
+          <div class="hero-index"><span>01</span><span class="index-rule"></span><span>06</span><span class="index-caption">A more considered everyday</span></div>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/hero-headphones.jpg" alt="Black wireless headphones on a warm neutral surface" />
+          <div class="hero-photo-shade"></div>
+          <div class="hero-photo-caption"><span>STUDIO SOUND</span><span>01 / 06</span></div>
+          <div class="hero-product-label"><span>THE EVERYWHERE HEADPHONE</span><strong>Quiet has a new look.</strong></div>
+          <a class="hero-round-link" href="#shop" aria-label="Shop headphones">↗</a>
+        </div>
+      </section>
+
+      <section class="values-row" id="why-northstar" aria-label="The Northstar promise">
+        <div><span class="value-symbol">✳</span><span>Good design, no extra noise.</span></div>
+        <div><span class="value-symbol">⌁</span><span>Useful things that last.</span></div>
+        <div><span class="value-symbol">↗</span><span>A small edit, made thoughtfully.</span></div>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-title">
+        <div class="shop-heading">
+          <div>
+            <p class="eyebrow">Six things worth keeping around</p>
+            <h2 id="shop-title">The good stuff.</h2>
+          </div>
+          <p class="shop-intro">No endless scrolling. Just a few lovely upgrades for work, play, and everything between.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="filter-list" id="category-filters" aria-label="Filter products by category">
+            <button type="button" class="filter-chip is-selected" data-category="All" aria-pressed="true">Everything <span id="all-count">06</span></button>
+            <button type="button" class="filter-chip" data-category="Audio" aria-pressed="false">Audio</button>
+            <button type="button" class="filter-chip" data-category="Desk" aria-pressed="false">Desk</button>
+            <button type="button" class="filter-chip" data-category="Power" aria-pressed="false">Power</button>
+            <button type="button" class="filter-chip" data-category="Photo" aria-pressed="false">Photo</button>
+          </div>
+          <label class="sort-control">Sort by
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Our edit</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalog-meta"><span id="product-count">Loading the edit…</span><span>Prices in USD · Demo inventory</span></div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="empty-results" id="empty-results" hidden>
+          <span>Nothing in this little corner.</span>
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="closing-note">
+        <p class="eyebrow">A note from Northstar</p>
+        <h2>Buy less.<br /><span>Love it longer.</span></h2>
+        <p>Every piece in the edit earns its place. If it doesn't make the everyday better, it doesn't make the list.</p>
+        <a href="#shop">Find your something <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="photo-credits">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#"><span class="brand-mark">n.</span><span>northstar</span></a>
+        <p>Good things, considered.<br /><span>A tiny technology shop with a point of view.</span></p>
+        <a class="back-to-top" href="#">Back to top ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Northstar · A demo shop, not a real retailer.</span>
+        <span class="photo-credit-list">Product photos:         <a href="https://unsplash.com/@ldpeterson11" target="_blank" rel="noreferrer">Luke Peterson</a>, <a href="https://unsplash.com/@jay_zhang" target="_blank" rel="noreferrer">Jay Zhang</a>, <a href="https://unsplash.com/@studioproper" target="_blank" rel="noreferrer">Studio Proper</a>, <a href="https://unsplash.com/@emilianocicero" target="_blank" rel="noreferrer">Emiliano Cicero</a>, <a href="https://unsplash.com/@cdx2" target="_blank" rel="noreferrer">C D-X</a>, <a href="https://unsplash.com/@maybejensen" target="_blank" rel="noreferrer">Lasse Jensen</a> · <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a></span>
+      </div>
+    </footer>
+
+    <dialog class="side-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">Almost yours</p><h2 id="cart-title">Your bag <span id="cart-count">(0)</span></h2></div>
+        <button class="icon-button close-dialog" type="button" data-close="cart-dialog" aria-label="Close shopping bag">×</button>
+      </div>
+      <div class="cart-lines" id="cart-lines"></div>
+      <div class="cart-footer">
+        <div class="free-shipping" id="shipping-message"></div>
+        <div class="cart-total-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="cart-total-row"><span>Estimated tax</span><span id="tax">$0.00</span></div>
+        <div class="cart-total-row cart-grand-total"><span>Total</span><span id="total">$0.00</span></div>
+        <button class="button button-dark checkout-button" id="checkout-button" type="button" disabled><span>Place demo order</span><span aria-hidden="true">↗</span></button>
+        <p class="checkout-disclaimer">Demo only. No payment is collected. Final totals are calculated by COBOL.</p>
+      </div>
+    </dialog>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
+      <button class="icon-button close-dialog detail-close" type="button" data-close="product-dialog" aria-label="Close product details">×</button>
+      <div id="product-detail"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
