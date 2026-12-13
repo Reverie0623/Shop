@@ -20,9 +20,9 @@ const products = [
 
 test("catalog parser preserves COBOL prices, inventory, and photo credits", () => {
   const [product] = parseCatalog([
-    "P|FIELD-01|Studio Wireless Headphones|24900|8|Audio|All-day comfort.|/assets/headphones.jpg|Luke Peterson|https://unsplash.com/photos/black-wireless-headphones-on-white-table-lUMj2Zv5HUE|56",
+    "P|FIELD-01|Studio Wireless Headphones|1099900|8|Audio|All-day comfort.|/assets/headphones.jpg|Luke Peterson|https://unsplash.com/photos/black-wireless-headphones-on-white-table-lUMj2Zv5HUE|56",
   ]);
-  assert.equal(product.price, 24900);
+  assert.equal(product.price, 1099900);
   assert.equal(product.stock, 8);
   assert.equal(product.image, "/assets/headphones.jpg");
   assert.equal(product.photographer, "Luke Peterson");

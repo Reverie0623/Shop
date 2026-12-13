@@ -3,6 +3,7 @@ const cartDialog = document.querySelector("#cart-dialog");
 const productDialog = document.querySelector("#product-dialog");
 const cartLines = document.querySelector("#cart-lines");
 const toast = document.querySelector("#toast");
+const FREE_SHIPPING_THRESHOLD_CENTAVOS = 961300;
 
 let products = [];
 let cart = new Map();
@@ -14,9 +15,9 @@ let detailProductId = null;
 let detailQuantity = 1;
 let lastOrder = null;
 
-const money = (cents) => new Intl.NumberFormat("en-US", {
+const money = (cents) => new Intl.NumberFormat("en-PH", {
   style: "currency",
-  currency: "USD",
+  currency: "PHP",
 }).format(cents / 100);
 
 function escapeHtml(value) {
@@ -108,9 +109,9 @@ function renderCart() {
   document.querySelector("#subtotal").textContent = money(subtotalCents);
   document.querySelector("#tax").textContent = money(taxCents);
   document.querySelector("#total").textContent = money(totalCents);
-  document.querySelector("#shipping-message").textContent = subtotalCents >= 15000
+  document.querySelector("#shipping-message").textContent = subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTAVOS
     ? "Nice. Shipping is on us."
-    : `Free shipping when you add ${money(15000 - subtotalCents)} more.`;
+    : `Free shipping when you add ${money(FREE_SHIPPING_THRESHOLD_CENTAVOS - subtotalCents)} more.`;
 
   if (cart.size === 0) {
     cartLines.innerHTML = lastOrder
@@ -162,7 +163,7 @@ function renderDetails() {
     <div class="detail-layout">
       <div class="detail-photo">${photo(product, "", "eager")}</div>
       <div class="detail-copy">
-        <p class="eyebrow">${escapeHtml(product.category)} · NORTHSTAR EDIT</p>
+        <p class="eyebrow">${escapeHtml(product.category)} · TECHSHOPNIREVS EDIT</p>
         <h2 id="detail-title">${escapeHtml(product.name)}</h2>
         <p class="detail-price">${money(product.price)}</p>
         <p class="detail-description">${escapeHtml(product.description)} Chosen for the details you notice every day.</p>
@@ -175,7 +176,7 @@ function renderDetails() {
           </div>
           <button type="button" class="button button-dark" data-action="add-detail" ${product.stock === 0 ? "disabled" : ""}>Add to bag <span aria-hidden="true">↗</span></button>
         </div>
-        <p class="detail-note">Free delivery over $150. No payment collected in this demo.</p>
+        <p class="detail-note">Free delivery over ₱9,613. No payment collected in this demo.</p>
       </div>
     </div>`;
 }

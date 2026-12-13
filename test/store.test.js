@@ -21,8 +21,9 @@ test("COBOL catalog and checkout calculations", { skip: !hasCompiler }, async (s
       const result = run("L\n");
       assert.equal(result.status, 0, result.stderr);
       assert.equal(result.stdout.trim().split(/\r?\n/).length, 19);
-      assert.match(result.stdout, /^P\|FIELD-01\|Studio Wireless Headphones\|24900\|8\|/m);
-      assert.match(result.stdout, /^P\|FIELD-19\|Travel Tripod\|9900\|7\|Photo\|/m);
+      assert.match(result.stdout, /^P\|FIELD-01\|Studio Wireless Headphones\|1099900\|8\|/m);
+      assert.match(result.stdout, /^P\|FIELD-08\|Studio Wireless Headphones\|1099900\|7\|Audio\|/m);
+      assert.match(result.stdout, /^P\|FIELD-19\|Travel Tripod\|634500\|7\|Photo\|/m);
     });
 
     await suite.test("all catalog products use their COBOL-listed prices at checkout", () => {
@@ -47,9 +48,9 @@ test("COBOL catalog and checkout calculations", { skip: !hasCompiler }, async (s
     await suite.test("calculates line subtotals, rounded tax, and total in cents", () => {
       const result = run("O\n02\nFIELD-02 002\nFIELD-03 001\n");
       assert.equal(result.status, 0, result.stderr);
-      assert.match(result.stdout, /^LINE\|FIELD-02\|002\|0011900\|000023800$/m);
-      assert.match(result.stdout, /^LINE\|FIELD-03\|001\|0006900\|000006900$/m);
-      assert.match(result.stdout, /^TOTAL\|000030700\|000002533\|000033233$/m);
+      assert.match(result.stdout, /^LINE\|FIELD-02\|002\|0762700\|001525400$/m);
+      assert.match(result.stdout, /^LINE\|FIELD-03\|001\|0442200\|000442200$/m);
+      assert.match(result.stdout, /^TOTAL\|001967600\|000162327\|002129927$/m);
     });
 
     await suite.test("rejects quantities beyond available inventory", () => {
