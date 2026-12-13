@@ -213,7 +213,7 @@ async function startServer() {
   if (products.length === 0) throw new Error("The COBOL catalog is empty.");
   const server = http.createServer(createRequestHandler(products));
   server.listen(PORT, "0.0.0.0", () => {
-    console.log(`Northstar is ready at http://localhost:${PORT}`);
+    console.log(`TechShopniRevs is ready at http://localhost:${PORT}`);
   });
   return server;
 }

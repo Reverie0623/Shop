@@ -1,4 +1,4 @@
-# Northstar
+# TechShopniRevs
 
 A dark, glass-inspired gadget shop with 19 products across audio, desk, power, and photography: frosted navigation, full-bleed product photography, quick views, live category/search filters, a slide-in bag, and a compact checkout flow. The photos are free Unsplash images saved in `assets/` so the storefront doesn't depend on a third-party image host. Prices and inventory come from COBOL; COBOL validates each order and calculates line subtotals, 8.25% tax, and totals in cents.
 
@@ -6,7 +6,7 @@ The UI is an original design, not an Apple product or Apple-branded shop. This i
 
 ## Run in GitHub Codespaces
 
-The dev container installs Node.js and GnuCOBOL. On first open, it runs `node --test`; the COBOL integration tests compile and run as part of that check. The `Start Northstar` task starts the app when the workspace opens. Codespaces forwards port 3000 and opens the storefront; the port is configured public for this demo.
+The dev container installs Node.js and GnuCOBOL. On first open, it runs `node --test`; the COBOL integration tests compile and run as part of that check. The `Start TechShopniRevs` task starts the app when the workspace opens. Codespaces forwards port 3000 and opens the storefront; the port is configured public for this demo.
 
 To start it manually in the Codespaces terminal:
 
